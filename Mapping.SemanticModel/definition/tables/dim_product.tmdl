@@ -66,7 +66,8 @@ table dim_product
 
 		annotation SummarizationSetBy = Automatic
 
-	measure 'Qualite - mat_desc' = COUNTROWS(FILTER('dim_product', ISBLANK('dim_product'[mat_desc]) || LEN(TRIM('dim_product'[mat_desc])) = 0))
+	measure 'Qualite - mat_desc' = COALESCE(COUNTROWS(FILTER('dim_product', ISBLANK('dim_product'[mat_desc]) || LEN(TRIM('dim_product'[mat_desc])) = 0)), 0)
+		formatString: #,##0;-#,##0;"--"
 		lineageTag: 9eaec65e-efea-435a-a021-7e2de67e8e58
 
 	partition dim_product = m

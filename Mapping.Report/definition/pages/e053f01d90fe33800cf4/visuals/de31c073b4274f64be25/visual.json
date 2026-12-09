@@ -23,6 +23,24 @@
         "properties": {
           "show": { "expr": { "Literal": { "Value": "false" } } }
         }
+      }],
+      "calloutValue": [{
+        "properties": {
+          "fontColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Conditional": {
+                    "Cases": [{
+                      "Condition": { "Comparison": { "ComparisonKind": 1, "Left": { "Measure": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "Qualite - movement_type" } }, "Right": { "Literal": { "Value": "0L" } } } },
+                      "Value": { "Literal": { "Value": "'#C00000'" } }
+                    }]
+                  }
+                }
+              }
+            }
+          }
+        }
       }]
     },
     "drillFilterOtherVisuals": true,
