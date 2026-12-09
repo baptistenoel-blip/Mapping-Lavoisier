@@ -1,0 +1,7 @@
+expression Project = "bel-uc-lavoisier-dev-b64c" meta [IsParameterQuery=true, List={"bel-uc-lavoisier-dev-b64c", "bel-uc-lavoisier-uat-me3p", "bel-uc-lavoisier-prd-jf5b"}, DefaultValue="bel-uc-lavoisier-dev-b64c", Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 9ebd613f-c9f4-4844-a4f7-0f05a0286f44
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

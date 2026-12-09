@@ -1,0 +1,12 @@
+relationship AutoDetected_370435f6-7c86-446b-a888-e1d7eed10f1e
+	fromColumn: fact_movement.plant_id
+	toColumn: dim_plant.plant_id
+
+relationship AutoDetected_cf5d2923-ce75-4025-9b9a-3717e313bf84
+	fromColumn: fact_movement.movement_id
+	toColumn: dim_movement.movement_id
+
+relationship AutoDetected_0676e257-9e4a-4ae4-891c-4469a77f0304
+	fromColumn: fact_movement.product_id
+	toColumn: dim_product.product_id
+

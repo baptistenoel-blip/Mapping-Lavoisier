@@ -1,0 +1,96 @@
+table dim_plant
+	lineageTag: 2bc67b73-ea32-4898-b49a-5451a9d8b6ab
+
+	column plant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7da997b3-3b62-45a8-a06f-6f9d41bf29c8
+		summarizeBy: none
+		sourceColumn: plant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column plt_code
+		dataType: string
+		lineageTag: 9677b479-7a95-468b-939c-741654726371
+		summarizeBy: none
+		sourceColumn: plt_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column plt_name
+		dataType: string
+		lineageTag: 4ce8a03a-14b0-4607-956f-12e3b7113ad3
+		summarizeBy: none
+		sourceColumn: plt_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column drymatt_price
+		dataType: double
+		lineageTag: d2d4f67b-13bf-42d8-991c-8e31440a426a
+		summarizeBy: none
+		sourceColumn: drymatt_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fat_price
+		dataType: double
+		lineageTag: 0b97b5f3-9442-4738-9942-8a2c107f5221
+		summarizeBy: none
+		sourceColumn: fat_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prot_price
+		dataType: double
+		lineageTag: ecb5b9dc-8d39-4b91-8a26-22f7411d01a8
+		summarizeBy: none
+		sourceColumn: prot_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fx_rate_local_currency
+		dataType: double
+		lineageTag: 5b42a673-32dd-4c5f-9232-790485f8f247
+		summarizeBy: none
+		sourceColumn: fx_rate_local_currency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_plant = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(
+				        GoogleBigQuery.Database(
+					        [BillingProject = Project]
+					    ){[Name = Project]}[Data],
+				        "SELECT
+				            plant_id,
+				            plt_code,
+				            plt_name,
+				            CAST(NULL AS FLOAT64) AS drymatt_price,
+				            CAST(NULL AS FLOAT64) AS fat_price,
+				            CAST(NULL AS FLOAT64) AS prot_price,
+				            CAST(NULL AS FLOAT64) AS fx_rate_local_currency
+					        FROM `" & Project & ".lavoisier_fc_powerbi.dim_plant`",
+				        null,
+				        [EnableFolding = true]
+				    ),
+				    #"Lignes filtrées" = Table.SelectRows(Source, each ([plt_code] = "116" or [plt_code] = "182" or [plt_code] = "302"))
+				in
+				    #"Lignes filtrées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

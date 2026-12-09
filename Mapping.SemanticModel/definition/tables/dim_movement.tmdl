@@ -1,0 +1,79 @@
+table dim_movement
+	lineageTag: f176f618-700f-474c-a108-876a6f2d0010
+
+	column movement_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b47cadff-9d01-4fd2-b1d8-b47cdb338234
+		summarizeBy: none
+		sourceColumn: movement_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_cat_mapping
+		dataType: string
+		lineageTag: 15ab24de-73ab-43ba-b308-afbc505f15c0
+		summarizeBy: none
+		sourceColumn: product_cat_mapping
+
+		annotation SummarizationSetBy = Automatic
+
+	column production_order_type
+		dataType: string
+		lineageTag: 915f62b4-74b4-46f2-9c26-462a509e8f91
+		summarizeBy: none
+		sourceColumn: production_order_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column mvt_typ
+		dataType: string
+		lineageTag: 0f46a00e-8e4a-4cac-a15a-e86c140374e0
+		summarizeBy: none
+		sourceColumn: mvt_typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column pdct_typ
+		dataType: string
+		lineageTag: d91930cc-c701-4e79-b286-11de448b76ca
+		summarizeBy: none
+		sourceColumn: pdct_typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_typ
+		dataType: string
+		lineageTag: ee13f845-d51e-4a5b-b848-014c984e479e
+		summarizeBy: none
+		sourceColumn: order_typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column movement_type
+		dataType: string
+		lineageTag: 510310a2-9b89-44ed-adb4-7ce186369594
+		summarizeBy: none
+		sourceColumn: movement_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_movement = m
+		mode: import
+		source =
+				let
+				Source = Value.NativeQuery(
+				GoogleBigQuery.Database(
+				[BillingProject = Project]
+				){[Name = Project]}[Data],
+				"SELECT * FROM `" & Project & ".lavoisier_fc_powerbi.dim_movement`",
+				null,
+				[EnableFolding = true]
+				)
+				in
+				Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

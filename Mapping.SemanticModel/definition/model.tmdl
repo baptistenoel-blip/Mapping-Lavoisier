@@ -1,0 +1,22 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_plant","Project","fact_movement","dim_product","dim_movement"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_plant
+ref table fact_movement
+ref table dim_product
+ref table dim_movement
+
+ref cultureInfo fr-FR
+

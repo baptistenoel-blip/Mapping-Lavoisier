@@ -1,0 +1,87 @@
+table dim_product
+	lineageTag: 8e66469f-06ac-4e0d-b612-dff052cda437
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0752653e-9e9f-48cc-bdfe-398655f538a8
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column plt_code
+		dataType: string
+		lineageTag: 8bfa6a86-9fc6-42d1-84ee-8cbfd3eb979a
+		summarizeBy: none
+		sourceColumn: plt_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column mat_code
+		dataType: string
+		lineageTag: 82711193-0027-4a5b-a193-4ffb570363ed
+		summarizeBy: none
+		sourceColumn: mat_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column proc
+		dataType: string
+		lineageTag: 09909330-3d14-49ec-80f5-066803172ec9
+		summarizeBy: none
+		sourceColumn: proc
+
+		annotation SummarizationSetBy = Automatic
+
+	column lvl_1
+		dataType: string
+		lineageTag: 5248a6b0-0fa3-46fb-98ac-0a2f5fef8809
+		summarizeBy: none
+		sourceColumn: lvl_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column lvl_2
+		dataType: string
+		lineageTag: f27b6a28-4345-4f67-9cab-59dee4864c03
+		summarizeBy: none
+		sourceColumn: lvl_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column mat_desc
+		dataType: string
+		lineageTag: 03c59c8c-9e73-4bff-b279-e012fc54b2f5
+		summarizeBy: none
+		sourceColumn: mat_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_cat_mapping
+		dataType: string
+		lineageTag: d9d33c31-d219-4745-8eb3-c002afd5b4e1
+		summarizeBy: none
+		sourceColumn: product_cat_mapping
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				Source = Value.NativeQuery(
+				GoogleBigQuery.Database(
+				[BillingProject = Project]
+				){[Name = Project]}[Data],
+				"SELECT * FROM `" & Project & ".lavoisier_fc_powerbi.dim_product`",
+				null,
+				[EnableFolding = true]
+				)
+				in
+				Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

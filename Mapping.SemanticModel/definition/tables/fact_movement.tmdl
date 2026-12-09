@@ -1,0 +1,494 @@
+table fact_movement
+	lineageTag: ffa73a2e-d732-46d7-8b87-e46b6eb16925
+
+	column movement_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 33e34c58-9db2-46cc-8ccf-a6a1559f9033
+		summarizeBy: none
+		sourceColumn: movement_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7db6da1b-8047-4b83-8df0-e02b30075d68
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column process_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f9d2fba0-f159-4358-b881-e2d8ea47bd27
+		summarizeBy: sum
+		sourceColumn: process_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5187c0d9-3364-4043-bc9e-f2c45ee8832d
+		summarizeBy: none
+		sourceColumn: plant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e189ea9-b485-4a43-ac40-017777a34d9c
+		summarizeBy: sum
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mat_cost_ctr
+		dataType: string
+		lineageTag: 9818d668-38db-48dd-81e6-4d0cb98677f0
+		summarizeBy: none
+		sourceColumn: mat_cost_ctr
+
+		annotation SummarizationSetBy = Automatic
+
+	column mat_prod_order
+		dataType: string
+		lineageTag: 5e26b0d9-df93-4a47-b071-fe2b431a8beb
+		summarizeBy: none
+		sourceColumn: mat_prod_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column mvt_typ
+		dataType: string
+		lineageTag: 203eafbf-b738-4a55-bbd6-257a93e470a8
+		summarizeBy: none
+		sourceColumn: mvt_typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_typ
+		dataType: string
+		lineageTag: f92ff84e-7701-4cc8-8304-02f2982d6e04
+		summarizeBy: none
+		sourceColumn: order_typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column pdct_typ
+		dataType: string
+		lineageTag: e8ee6c4d-424d-45a4-a630-7b85de96838b
+		summarizeBy: none
+		sourceColumn: pdct_typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column batch_nb
+		dataType: string
+		lineageTag: 009f4d73-ae99-4302-a768-585d2197a2c2
+		summarizeBy: none
+		sourceColumn: batch_nb
+
+		annotation SummarizationSetBy = Automatic
+
+	column delv_code
+		dataType: string
+		lineageTag: 09289d29-217d-4b59-a2d5-e3708c666875
+		summarizeBy: none
+		sourceColumn: delv_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column delv_item
+		dataType: string
+		lineageTag: 9da86aa7-edab-4e7d-8435-27ea2fe4c170
+		summarizeBy: none
+		sourceColumn: delv_item
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_base_uom
+		dataType: double
+		lineageTag: eb1a653e-6b6f-4153-93ff-fceb295973ac
+		summarizeBy: sum
+		sourceColumn: qty_base_uom
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_starter_prod
+		dataType: double
+		lineageTag: 19862f64-4f1f-4f0a-b853-26bbf56438f9
+		summarizeBy: sum
+		sourceColumn: flag_starter_prod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_starter_cons
+		dataType: double
+		lineageTag: 9fe7a105-80cf-44f6-a341-a26f5cffaea6
+		summarizeBy: sum
+		sourceColumn: flag_starter_cons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_premix_prod
+		dataType: double
+		lineageTag: 4ed985d5-59c6-4a4a-bc49-83a08612017e
+		summarizeBy: sum
+		sourceColumn: flag_premix_prod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_premix_cons
+		dataType: double
+		lineageTag: 434b55e6-9281-4a2d-9c22-fd312a6a60ee
+		summarizeBy: sum
+		sourceColumn: flag_premix_cons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_yield_prod_curd
+		dataType: double
+		lineageTag: d3f22fbe-3147-4c1d-8d40-53f740f240d1
+		summarizeBy: sum
+		sourceColumn: flag_yield_prod_curd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_yield_prod_whey
+		dataType: double
+		lineageTag: a53b4b30-7e23-4516-949b-db8eb77a89f1
+		summarizeBy: sum
+		sourceColumn: flag_yield_prod_whey
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_yield_cons
+		dataType: double
+		lineageTag: 783c86b9-2393-4868-9dfa-cb4ae5d18783
+		summarizeBy: sum
+		sourceColumn: flag_yield_cons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_cooking_prod_paste
+		dataType: double
+		lineageTag: 62bb7c1c-70b7-475a-898e-fc9d0afb3be0
+		summarizeBy: sum
+		sourceColumn: flag_cooking_prod_paste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_cooking_prod_mechoff
+		dataType: double
+		lineageTag: ad891ba2-33f4-4136-9d64-2bc8ef883fa7
+		summarizeBy: sum
+		sourceColumn: flag_cooking_prod_mechoff
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_cooking_prod_ingredient
+		dataType: double
+		lineageTag: 6e019abc-ef27-4400-ab99-dc87b9a3ca89
+		summarizeBy: sum
+		sourceColumn: flag_cooking_prod_ingredient
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_cooking_cons
+		dataType: double
+		lineageTag: aad0e699-d934-4273-b8ac-56b418076a07
+		summarizeBy: sum
+		sourceColumn: flag_cooking_cons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_filling_prod_mechoff
+		dataType: double
+		lineageTag: 8499b277-6fa5-4658-990a-b0caf862b712
+		summarizeBy: sum
+		sourceColumn: flag_filling_prod_mechoff
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_repacking_prod_mechoff
+		dataType: double
+		lineageTag: 1805ec91-a54f-4333-baa1-af51101bad3f
+		summarizeBy: sum
+		sourceColumn: flag_repacking_prod_mechoff
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_copacking_prod_mechoff
+		dataType: double
+		lineageTag: a6333bab-9c1c-4c36-a1c1-0980c682e915
+		summarizeBy: sum
+		sourceColumn: flag_copacking_prod_mechoff
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_pressing_prod
+		dataType: double
+		lineageTag: 660e32e8-321a-4bb1-9b7d-034054cbd060
+		summarizeBy: sum
+		sourceColumn: flag_pressing_prod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_pressing_cons_paste
+		dataType: double
+		lineageTag: 74e44284-882a-4e58-9856-d3406189e872
+		summarizeBy: sum
+		sourceColumn: flag_pressing_cons_paste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_pressing_cons_semi_finished
+		dataType: double
+		lineageTag: b14ac0e9-a2f7-4a0d-93c6-41ada4fbb47c
+		summarizeBy: sum
+		sourceColumn: flag_pressing_cons_semi_finished
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_pressing_cons_finished_product
+		dataType: double
+		lineageTag: fca5e579-cfbd-45f9-8a8b-d130f581def1
+		summarizeBy: sum
+		sourceColumn: flag_pressing_cons_finished_product
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_filling_prod
+		dataType: double
+		lineageTag: db459d03-bb27-4aa0-98a7-c7350e2438aa
+		summarizeBy: sum
+		sourceColumn: flag_filling_prod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_filling_cons
+		dataType: double
+		lineageTag: 42d08eb4-d9f3-4a92-9098-e0db0cf0bde9
+		summarizeBy: sum
+		sourceColumn: flag_filling_cons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_repacking_prod
+		dataType: double
+		lineageTag: ad1a6344-05b0-4184-8dd5-3fbf17148b21
+		summarizeBy: sum
+		sourceColumn: flag_repacking_prod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_repacking_cons
+		dataType: double
+		lineageTag: 27094b2e-cafe-4d3e-b214-360c46fb32da
+		summarizeBy: sum
+		sourceColumn: flag_repacking_cons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_copacking_prod
+		dataType: double
+		lineageTag: d7f8e800-439e-48c7-a0e2-43b5894e3fda
+		summarizeBy: sum
+		sourceColumn: flag_copacking_prod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_copacking_cons
+		dataType: double
+		lineageTag: 7cac99ff-5ffb-40ef-8384-bae717b8995c
+		summarizeBy: sum
+		sourceColumn: flag_copacking_cons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_is_trial
+		dataType: double
+		lineageTag: 96844856-7237-41ef-be09-c438b25f4f8b
+		summarizeBy: sum
+		sourceColumn: flag_is_trial
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_destruction_raw_product
+		dataType: double
+		lineageTag: cc878cad-c38f-4e89-962a-51d2bb01f4ef
+		summarizeBy: sum
+		sourceColumn: flag_destruction_raw_product
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_destruction_paste
+		dataType: double
+		lineageTag: 8b2b1444-0614-4c65-a10e-c5baae1d1d21
+		summarizeBy: sum
+		sourceColumn: flag_destruction_paste
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_destruction_semi_finished
+		dataType: double
+		lineageTag: eb483bb4-b012-4dc9-b09f-03d2f7e61cd3
+		summarizeBy: sum
+		sourceColumn: flag_destruction_semi_finished
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_destruction_finished_product
+		dataType: double
+		lineageTag: 62a630d4-bd8a-4543-a976-2722400620bf
+		summarizeBy: sum
+		sourceColumn: flag_destruction_finished_product
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flag_destruction_by_product
+		dataType: double
+		lineageTag: 11342f3f-9b53-4c5b-9f2a-916d589432bc
+		summarizeBy: sum
+		sourceColumn: flag_destruction_by_product
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_to_kg
+		dataType: double
+		lineageTag: c4762174-9be4-49cc-93c0-dc54a8c25145
+		summarizeBy: sum
+		sourceColumn: unit_to_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column std_dm
+		dataType: double
+		lineageTag: fc8b5b3f-57df-4100-bdf7-4dfb30c2f965
+		summarizeBy: sum
+		sourceColumn: std_dm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kg_to_dm
+		dataType: double
+		lineageTag: 91098238-e4d9-41fb-9519-b867ed80de5c
+		summarizeBy: sum
+		sourceColumn: kg_to_dm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kg_to_mg
+		dataType: double
+		lineageTag: e3b74f8d-0eb0-45f2-8538-24f9957726bc
+		summarizeBy: sum
+		sourceColumn: kg_to_mg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kg_to_mp
+		dataType: double
+		lineageTag: 0f432ec2-70c6-4ba1-a157-ac4371d86907
+		summarizeBy: sum
+		sourceColumn: kg_to_mp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_movement = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(
+				        GoogleBigQuery.Database(
+				            [
+				                BillingProject = Project,
+				                UseStorageApi = false
+				            ]
+				        ){[Name = Project]}[Data],
+				        "SELECT * FROM `" & Project & ".lavoisier_fc_powerbi.fact_movement`",
+				        null,
+				        [EnableFolding = true]
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
