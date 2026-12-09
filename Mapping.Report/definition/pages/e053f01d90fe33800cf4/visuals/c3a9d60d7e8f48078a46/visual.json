@@ -18,6 +18,13 @@
         }
       }
     },
+    "objects": {
+      "categoryLabels": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "false" } } }
+        }
+      }]
+    },
     "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [{
