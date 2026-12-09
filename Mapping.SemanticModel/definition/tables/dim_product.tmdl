@@ -66,14 +66,6 @@ table dim_product
 
 		annotation SummarizationSetBy = Automatic
 
-	column view_rows_mat_desc
-		dataType: string
-		lineageTag: 0b49a2de-2715-49f7-9680-9328bc5c42d1
-		summarizeBy: none
-		sourceColumn: view_rows_mat_desc
-
-		annotation SummarizationSetBy = Automatic
-
 	measure 'Qualite - mat_desc' = COALESCE(COUNTROWS(FILTER('dim_product', ISBLANK('dim_product'[mat_desc]) || LEN(TRIM('dim_product'[mat_desc])) = 0)), 0)
 		formatString: #,##0;-#,##0;"--"
 		lineageTag: 9eaec65e-efea-435a-a021-7e2de67e8e58
@@ -89,10 +81,9 @@ table dim_product
 				"SELECT * FROM `" & Project & ".lavoisier_fc_powerbi.dim_product`",
 				null,
 				[EnableFolding = true]
-				),
-				    #"View rows - mat_desc" = Table.AddColumn(Source, "view_rows_mat_desc", each if [mat_desc] = null then "View rows" else if Text.Trim([mat_desc]) = "" then "View rows" else "Other", type text)
+				)
 				in
-				    #"View rows - mat_desc"
+				    Source
 
 	annotation PBI_NavigationStepName = Navigation
 

@@ -66,14 +66,6 @@ table dim_plant
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column view_rows_plt_code
-		dataType: string
-		lineageTag: 745310e6-5a2e-42d7-a12c-0f5a3b8c2e11
-		summarizeBy: none
-		sourceColumn: view_rows_plt_code
-
-		annotation SummarizationSetBy = Automatic
-
 	measure 'Qualite - plt_code' = COALESCE(COUNTROWS(FILTER('dim_plant', ISBLANK('dim_plant'[plt_code]) || LEN(TRIM('dim_plant'[plt_code])) = 0)), 0)
 		formatString: #,##0;-#,##0;"--"
 		lineageTag: 6cf5bdf9-14d0-4178-9e76-962dcd3ff9f3
@@ -98,10 +90,9 @@ table dim_plant
 				        null,
 				        [EnableFolding = true]
 				    ),
-				    #"Lignes filtrées" = Table.SelectRows(Source, each ([plt_code] = "116" or [plt_code] = "182" or [plt_code] = "302")),
-				    #"View rows - plt_code" = Table.AddColumn(#"Lignes filtrées", "view_rows_plt_code", each if [plt_code] = null then "View rows" else if Text.Trim([plt_code]) = "" then "View rows" else "Other", type text)
+				    #"Lignes filtrées" = Table.SelectRows(Source, each ([plt_code] = "116" or [plt_code] = "182" or [plt_code] = "302"))
 				in
-				    #"View rows - plt_code"
+				    #"Lignes filtrées"
 
 	annotation PBI_NavigationStepName = Navigation
 
