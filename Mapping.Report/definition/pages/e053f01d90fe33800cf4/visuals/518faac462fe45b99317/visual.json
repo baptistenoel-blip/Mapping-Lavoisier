@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "518faac462fe45b99317",
+  "position": { "x": 380, "y": 305, "z": 6, "height": 38, "width": 208, "tabOrder": 11 },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [{
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_plant" } }, "Property": "view_rows_plt_code" } },
+            "queryRef": "dim_plant.view_rows_plt_code",
+            "nativeQueryRef": "view_rows_plt_code",
+            "active": true
+          }]
+        }
+      }
+    },
+    "objects": {
+      "data": [{ "properties": { "mode": { "expr": { "Literal": { "Value": "'Basic'" } } } } }],
+      "general": [{
+        "properties": {
+          "filter": {
+            "filter": {
+              "Version": 2,
+              "From": [{ "Name": "q", "Entity": "dim_plant", "Type": 0 }],
+              "Where": [{ "Condition": { "In": { "Expressions": [{ "Column": { "Expression": { "SourceRef": { "Source": "q" } }, "Property": "view_rows_plt_code" } }], "Values": [[{ "Literal": { "Value": "'View rows'" } }]] } } }]
+            }
+          }
+        }
+      }],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": { "expr": { "Literal": { "Value": "true" } } },
+            "strictSingleSelect": { "expr": { "Literal": { "Value": "false" } } }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } }
+      ]
+    }
+  }
+}

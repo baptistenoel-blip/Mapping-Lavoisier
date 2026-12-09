@@ -58,6 +58,46 @@ table dim_movement
 
 		annotation SummarizationSetBy = Automatic
 
+	column view_rows_mvt_typ
+		dataType: string
+		lineageTag: 8304cba3-31bd-4fc8-8ea4-bd5b605e81fb
+		summarizeBy: none
+		sourceColumn: view_rows_mvt_typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_rows_order_typ
+		dataType: string
+		lineageTag: 0f50c89d-1e1f-4744-bf86-f79959084f71
+		summarizeBy: none
+		sourceColumn: view_rows_order_typ
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_rows_product_cat_mapping
+		dataType: string
+		lineageTag: 2bd043c0-1fe5-4eab-86eb-b727889a5275
+		summarizeBy: none
+		sourceColumn: view_rows_product_cat_mapping
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_rows_production_order_type
+		dataType: string
+		lineageTag: 84e4f42f-c14a-4b54-a0b1-38ece2bcf37f
+		summarizeBy: none
+		sourceColumn: view_rows_production_order_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column view_rows_movement_type
+		dataType: string
+		lineageTag: 9efaf77b-fb43-41c5-8152-82ef8d99b561
+		summarizeBy: none
+		sourceColumn: view_rows_movement_type
+
+		annotation SummarizationSetBy = Automatic
+
 	measure 'Qualite - mvt_typ' = COALESCE(COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[mvt_typ]) || LEN(TRIM('dim_movement'[mvt_typ])) = 0)), 0)
 		formatString: #,##0;-#,##0;"--"
 		lineageTag: 2cd8167d-89ec-4ec1-9c75-7c636a739631
@@ -89,9 +129,14 @@ table dim_movement
 				"SELECT * FROM `" & Project & ".lavoisier_fc_powerbi.dim_movement`",
 				null,
 				[EnableFolding = true]
-				)
+				),
+				    #"View rows - mvt_typ" = Table.AddColumn(Source, "view_rows_mvt_typ", each if [mvt_typ] = null then "View rows" else if Text.Trim([mvt_typ]) = "" then "View rows" else "Other", type text),
+				    #"View rows - order_typ" = Table.AddColumn(#"View rows - mvt_typ", "view_rows_order_typ", each if [order_typ] = null then "View rows" else if Text.Trim([order_typ]) = "" then "View rows" else "Other", type text),
+				    #"View rows - product_cat_mapping" = Table.AddColumn(#"View rows - order_typ", "view_rows_product_cat_mapping", each if [product_cat_mapping] = null then "View rows" else if Text.Trim([product_cat_mapping]) = "" then "View rows" else "Other", type text),
+				    #"View rows - production_order_type" = Table.AddColumn(#"View rows - product_cat_mapping", "view_rows_production_order_type", each if [production_order_type] = null then "View rows" else if Text.Trim([production_order_type]) = "" then "View rows" else "Other", type text),
+				    #"View rows - movement_type" = Table.AddColumn(#"View rows - production_order_type", "view_rows_movement_type", each if [movement_type] = null then "View rows" else if Text.Trim([movement_type]) = "" then "View rows" else "Other", type text)
 				in
-				Source
+				    #"View rows - movement_type"
 
 	annotation PBI_NavigationStepName = Navigation
 
