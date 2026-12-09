@@ -58,19 +58,19 @@ table dim_movement
 
 		annotation SummarizationSetBy = Automatic
 
-	measure 'Qualite - mvt_typ' = VAR TotalRows = COUNTROWS('dim_movement') VAR EmptyRows = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[mvt_typ]) || LEN(TRIM('dim_movement'[mvt_typ])) = 0)) VAR FilledRows = TotalRows - EmptyRows RETURN "Vides : " & FORMAT(EmptyRows, "#,##0") & " (" & FORMAT(DIVIDE(EmptyRows, TotalRows, 0), "0.0%") & ")" & UNICHAR(10) & "En reference : " & FORMAT(FilledRows, "#,##0") & " (" & FORMAT(DIVIDE(FilledRows, TotalRows, 0), "0.0%") & ")"
+	measure 'Qualite - mvt_typ' = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[mvt_typ]) || LEN(TRIM('dim_movement'[mvt_typ])) = 0))
 		lineageTag: 2cd8167d-89ec-4ec1-9c75-7c636a739631
 
-	measure 'Qualite - order_typ' = VAR TotalRows = COUNTROWS('dim_movement') VAR EmptyRows = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[order_typ]) || LEN(TRIM('dim_movement'[order_typ])) = 0)) VAR FilledRows = TotalRows - EmptyRows RETURN "Vides : " & FORMAT(EmptyRows, "#,##0") & " (" & FORMAT(DIVIDE(EmptyRows, TotalRows, 0), "0.0%") & ")" & UNICHAR(10) & "En reference : " & FORMAT(FilledRows, "#,##0") & " (" & FORMAT(DIVIDE(FilledRows, TotalRows, 0), "0.0%") & ")"
+	measure 'Qualite - order_typ' = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[order_typ]) || LEN(TRIM('dim_movement'[order_typ])) = 0))
 		lineageTag: 7d73794e-7dc0-47d3-bc03-683b65492d98
 
-	measure 'Qualite - product_cat_mapping' = VAR TotalRows = COUNTROWS('dim_movement') VAR EmptyRows = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[product_cat_mapping]) || LEN(TRIM('dim_movement'[product_cat_mapping])) = 0)) VAR FilledRows = TotalRows - EmptyRows RETURN "Vides : " & FORMAT(EmptyRows, "#,##0") & " (" & FORMAT(DIVIDE(EmptyRows, TotalRows, 0), "0.0%") & ")" & UNICHAR(10) & "En reference : " & FORMAT(FilledRows, "#,##0") & " (" & FORMAT(DIVIDE(FilledRows, TotalRows, 0), "0.0%") & ")"
+	measure 'Qualite - product_cat_mapping' = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[product_cat_mapping]) || LEN(TRIM('dim_movement'[product_cat_mapping])) = 0))
 		lineageTag: 0f34258a-c716-443f-b707-2f3d9b21ac86
 
-	measure 'Qualite - production_order_type' = VAR TotalRows = COUNTROWS('dim_movement') VAR EmptyRows = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[production_order_type]) || LEN(TRIM('dim_movement'[production_order_type])) = 0)) VAR FilledRows = TotalRows - EmptyRows RETURN "Vides : " & FORMAT(EmptyRows, "#,##0") & " (" & FORMAT(DIVIDE(EmptyRows, TotalRows, 0), "0.0%") & ")" & UNICHAR(10) & "En reference : " & FORMAT(FilledRows, "#,##0") & " (" & FORMAT(DIVIDE(FilledRows, TotalRows, 0), "0.0%") & ")"
+	measure 'Qualite - production_order_type' = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[production_order_type]) || LEN(TRIM('dim_movement'[production_order_type])) = 0))
 		lineageTag: 94aee3ef-8022-4646-b3b7-1caa4de4f4ce
 
-	measure 'Qualite - movement_type' = VAR TotalRows = COUNTROWS('dim_movement') VAR EmptyRows = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[movement_type]) || LEN(TRIM('dim_movement'[movement_type])) = 0)) VAR FilledRows = TotalRows - EmptyRows RETURN "Vides : " & FORMAT(EmptyRows, "#,##0") & " (" & FORMAT(DIVIDE(EmptyRows, TotalRows, 0), "0.0%") & ")" & UNICHAR(10) & "En reference : " & FORMAT(FilledRows, "#,##0") & " (" & FORMAT(DIVIDE(FilledRows, TotalRows, 0), "0.0%") & ")"
+	measure 'Qualite - movement_type' = COUNTROWS(FILTER('dim_movement', ISBLANK('dim_movement'[movement_type]) || LEN(TRIM('dim_movement'[movement_type])) = 0))
 		lineageTag: 7b3906f8-d2b6-4e16-b156-36fb972fafac
 
 	partition dim_movement = m

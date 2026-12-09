@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "de31c073b4274f64be25",
-  "position": { "x": 1134, "y": 570, "z": 5, "height": 390, "width": 350, "tabOrder": 10 },
+  "position": { "x": 1688, "y": 140, "z": 5, "height": 160, "width": 208, "tabOrder": 10 },
   "visual": {
     "visualType": "card",
     "query": {
@@ -18,10 +18,15 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true
-  },
-  "visualContainerObjects": {
-    "title": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'MOVEMENT - movement_type'" } } } } }]
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "text": { "expr": { "Literal": { "Value": "'movement_type'" } } }
+        }
+      }]
+    }
   },
   "howCreated": "InsertVisualButton"
 }

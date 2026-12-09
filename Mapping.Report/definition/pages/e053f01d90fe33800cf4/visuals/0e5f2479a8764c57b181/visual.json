@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0e5f2479a8764c57b181",
+  "position": {
+    "x": 372.85714285714289,
+    "y": 315,
+    "z": 4,
+    "height": 755,
+    "width": 1534.2857142857144,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_plant" } }, "Property": "plt_code" } },
+              "queryRef": "dim_plant.plt_code",
+              "nativeQueryRef": "plt_code"
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "mvt_typ" } },
+              "queryRef": "dim_movement.mvt_typ",
+              "nativeQueryRef": "mvt_typ"
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "order_typ" } },
+              "queryRef": "dim_movement.order_typ",
+              "nativeQueryRef": "order_typ"
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_product" } }, "Property": "mat_desc" } },
+              "queryRef": "dim_product.mat_desc",
+              "nativeQueryRef": "mat_desc"
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "product_cat_mapping" } },
+              "queryRef": "dim_movement.product_cat_mapping",
+              "nativeQueryRef": "product_cat_mapping"
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "production_order_type" } },
+              "queryRef": "dim_movement.production_order_type",
+              "nativeQueryRef": "production_order_type"
+            },
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "movement_type" } },
+              "queryRef": "dim_movement.movement_type",
+              "nativeQueryRef": "movement_type"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_product" } }, "Property": "mat_desc" } },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [{
+        "properties": {
+          "columnAdjustment": { "expr": { "Literal": { "Value": "'growToFit'" } } }
+        }
+      }]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [{
+        "properties": {
+          "name": { "expr": { "Literal": { "Value": "'AlternatingRowsNew'" } } }
+        }
+      }]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      { "name": "b611b93dec03c1c94c29", "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_plant" } }, "Property": "plt_code" } }, "type": "Categorical" },
+      { "name": "dfc431976eb9b3234e5a", "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "mvt_typ" } }, "type": "Categorical" },
+      { "name": "f4f84996557581fdf060", "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "order_typ" } }, "type": "Categorical" },
+      { "name": "39ec5410b9a2772f1868", "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_product" } }, "Property": "mat_desc" } }, "type": "Categorical" },
+      { "name": "1661f82ce32bf33c18ce", "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "product_cat_mapping" } }, "type": "Categorical" },
+      { "name": "6e4c8985a15ef587dabe", "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "production_order_type" } }, "type": "Categorical" },
+      { "name": "8b5ef66ea8a058ed1487", "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "movement_type" } }, "type": "Categorical" }
+    ]
+  }
+}

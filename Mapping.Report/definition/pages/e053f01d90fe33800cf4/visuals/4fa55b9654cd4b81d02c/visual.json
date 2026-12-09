@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4fa55b9654cd4b81d02c",
-  "position": { "x": 390, "y": 150, "z": 5, "height": 390, "width": 350, "tabOrder": 3 },
+  "position": { "x": 380, "y": 140, "z": 5, "height": 160, "width": 208, "tabOrder": 3 },
   "visual": {
     "visualType": "card",
     "query": {
@@ -18,10 +18,15 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true
-  },
-  "visualContainerObjects": {
-    "title": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'PLANT - plt_code'" } } } } }]
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [{
+        "properties": {
+          "show": { "expr": { "Literal": { "Value": "true" } } },
+          "text": { "expr": { "Literal": { "Value": "'plt_code'" } } }
+        }
+      }]
+    }
   },
   "howCreated": "InsertVisualButton"
 }

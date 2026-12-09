@@ -66,7 +66,7 @@ table dim_plant
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Qualite - plt_code' = VAR TotalRows = COUNTROWS('dim_plant') VAR EmptyRows = COUNTROWS(FILTER('dim_plant', ISBLANK('dim_plant'[plt_code]) || LEN(TRIM('dim_plant'[plt_code])) = 0)) VAR FilledRows = TotalRows - EmptyRows RETURN "Vides : " & FORMAT(EmptyRows, "#,##0") & " (" & FORMAT(DIVIDE(EmptyRows, TotalRows, 0), "0.0%") & ")" & UNICHAR(10) & "En reference : " & FORMAT(FilledRows, "#,##0") & " (" & FORMAT(DIVIDE(FilledRows, TotalRows, 0), "0.0%") & ")"
+	measure 'Qualite - plt_code' = COUNTROWS(FILTER('dim_plant', ISBLANK('dim_plant'[plt_code]) || LEN(TRIM('dim_plant'[plt_code])) = 0))
 		lineageTag: 6cf5bdf9-14d0-4178-9e76-962dcd3ff9f3
 
 	partition dim_plant = m
