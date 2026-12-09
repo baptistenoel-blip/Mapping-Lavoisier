@@ -1,7 +1,7 @@
 table fact_movement
 	lineageTag: ffa73a2e-d732-46d7-8b87-e46b6eb16925
 
-	measure 'Nb rows' = VAR DisplayRows = FILTER(SUMMARIZECOLUMNS('dim_plant'[plt_code], 'fact_movement'[mvt_typ], 'fact_movement'[order_typ], 'dim_product'[mat_desc], 'dim_movement'[product_cat_mapping], 'dim_movement'[production_order_type], 'dim_movement'[movement_type]), NOT ISBLANK('dim_movement'[movement_type])) RETURN COALESCE(COUNTROWS(DisplayRows), 0)
+	measure 'Nb rows' = COUNTROWS('fact_movement')
 		formatString: #,##0
 		lineageTag: a3157c5c-17b9-4cec-9f48-07d042e25504
 

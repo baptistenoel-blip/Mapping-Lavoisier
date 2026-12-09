@@ -6,7 +6,7 @@
     "y": 305.71428571428572,
     "z": 3000,
     "height": 764.28571428571433,
-    "width": 1300,
+    "width": 1534.2857142857144,
     "tabOrder": 11000
   },
   "visual": {
@@ -112,6 +112,21 @@
               },
               "queryRef": "dim_movement.movement_type",
               "nativeQueryRef": "movement_type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_movement"
+                    }
+                  },
+                  "Property": "Nb rows"
+                }
+              },
+              "queryRef": "fact_movement.Nb rows",
+              "nativeQueryRef": "Nb rows",
+              "active": true
             }
           ]
         }
@@ -239,74 +254,6 @@
           }
         },
         "type": "Categorical",
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "isInvertedSelectionMode": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "name": "8b5ef66ea8a058ed1487",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_movement"
-              }
-            },
-            "Property": "movement_type"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "dim_movement",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "movement_type"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "null"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
         "objects": {
           "general": [
             {

@@ -1,7 +1,7 @@
 table dim_product
 	lineageTag: 8e66469f-06ac-4e0d-b612-dff052cda437
 
-	measure 'Qualite - mat_desc' = VAR DisplayRows = FILTER(SUMMARIZECOLUMNS('dim_plant'[plt_code], 'fact_movement'[mvt_typ], 'fact_movement'[order_typ], 'dim_product'[mat_desc], 'dim_movement'[product_cat_mapping], 'dim_movement'[production_order_type], 'dim_movement'[movement_type]), NOT ISBLANK('dim_movement'[movement_type])) RETURN COALESCE(COUNTROWS(FILTER(DisplayRows, ISBLANK('dim_product'[mat_desc]) || LEN(TRIM('dim_product'[mat_desc])) = 0)), 0)
+	measure 'Qualite - mat_desc' = VAR DisplayRows = SUMMARIZECOLUMNS('dim_plant'[plt_code], 'fact_movement'[mvt_typ], 'fact_movement'[order_typ], 'dim_product'[mat_desc], 'dim_movement'[product_cat_mapping], 'dim_movement'[production_order_type], 'dim_movement'[movement_type]) RETURN COALESCE(COUNTROWS(FILTER(DisplayRows, ISBLANK('dim_product'[mat_desc]) || LEN(TRIM('dim_product'[mat_desc])) = 0)), 0)
 		formatString: #,##0;-#,##0;"--"
 		lineageTag: 9eaec65e-efea-435a-a021-7e2de67e8e58
 
