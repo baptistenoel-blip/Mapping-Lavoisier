@@ -66,6 +66,9 @@ table dim_product
 
 		annotation SummarizationSetBy = Automatic
 
+	measure 'Qualite - mat_desc' = VAR TotalRows = COUNTROWS('dim_product') VAR EmptyRows = COUNTROWS(FILTER('dim_product', ISBLANK('dim_product'[mat_desc]) || LEN(TRIM('dim_product'[mat_desc])) = 0)) VAR FilledRows = TotalRows - EmptyRows RETURN "Vides : " & FORMAT(EmptyRows, "#,##0") & " (" & FORMAT(DIVIDE(EmptyRows, TotalRows, 0), "0.0%") & ")" & UNICHAR(10) & "En reference : " & FORMAT(FilledRows, "#,##0") & " (" & FORMAT(DIVIDE(FilledRows, TotalRows, 0), "0.0%") & ")"
+		lineageTag: 9eaec65e-efea-435a-a021-7e2de67e8e58
+
 	partition dim_product = m
 		mode: import
 		source =

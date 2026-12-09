@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b98eecaf670b4b2289ef",
+  "position": { "x": 1506, "y": 150, "z": 5, "height": 390, "width": 350, "tabOrder": 7 },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "dim_product" } }, "Property": "Qualite - mat_desc" } },
+              "queryRef": "dim_product.Qualite - mat_desc",
+              "nativeQueryRef": "Qualite - mat_desc",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "visualContainerObjects": {
+    "title": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'PRODUCT - mat_desc'" } } } } }]
+  },
+  "howCreated": "InsertVisualButton"
+}

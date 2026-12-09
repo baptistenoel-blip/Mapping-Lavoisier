@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a12d7f0c4e908abf6311",
+  "position": { "x": 762, "y": 150, "z": 5, "height": 390, "width": 350, "tabOrder": 5 },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "Qualite - mvt_typ" } },
+              "queryRef": "dim_movement.Qualite - mvt_typ",
+              "nativeQueryRef": "Qualite - mvt_typ",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "visualContainerObjects": {
+    "title": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'MOVEMENT - mvt_typ'" } } } } }]
+  },
+  "howCreated": "InsertVisualButton"
+}
