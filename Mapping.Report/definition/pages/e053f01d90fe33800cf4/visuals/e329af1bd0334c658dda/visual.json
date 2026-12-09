@@ -1,7 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e329af1bd0334c658dda",
-  "position": { "x": 1252, "y": 140, "z": 5, "height": 160, "width": 208, "tabOrder": 8 },
+  "position": {
+    "x": 1251.4285714285716,
+    "y": 140,
+    "z": 10000,
+    "height": 98.571428571428584,
+    "width": 208.57142857142858,
+    "tabOrder": 8000
+  },
   "visual": {
     "visualType": "card",
     "query": {
@@ -9,7 +16,16 @@
         "Values": {
           "projections": [
             {
-              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "Qualite - product_cat_mapping" } },
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_movement"
+                    }
+                  },
+                  "Property": "Qualite - product_cat_mapping"
+                }
+              },
               "queryRef": "dim_movement.Qualite - product_cat_mapping",
               "nativeQueryRef": "Qualite - product_cat_mapping",
               "active": true
@@ -19,39 +35,43 @@
       }
     },
     "objects": {
-      "categoryLabels": [{
-        "properties": {
-          "show": { "expr": { "Literal": { "Value": "false" } } }
-        }
-      }],
-      "calloutValue": [{
-        "properties": {
-          "fontColor": {
-            "solid": {
-              "color": {
-                "expr": {
-                  "Conditional": {
-                    "Cases": [{
-                      "Condition": { "Comparison": { "ComparisonKind": 1, "Left": { "Measure": { "Expression": { "SourceRef": { "Entity": "dim_movement" } }, "Property": "Qualite - product_cat_mapping" } }, "Right": { "Literal": { "Value": "0L" } } } },
-                      "Value": { "Literal": { "Value": "'#C00000'" } }
-                    }]
-                  }
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
-      }]
+      ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
-      "title": [{
-        "properties": {
-          "show": { "expr": { "Literal": { "Value": "true" } } },
-          "text": { "expr": { "Literal": { "Value": "'product_cat_mapping'" } } }
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'product_cat_mapping'"
+                }
+              }
+            }
+          }
         }
-      }]
-    }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   },
   "howCreated": "InsertVisualButton"
 }

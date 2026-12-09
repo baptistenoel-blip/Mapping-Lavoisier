@@ -1,0 +1,655 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "missing rows order_typ",
+  "name": "dca82524d258cb5ac1b2",
+  "options": {
+    "targetVisualNames": [
+      "0e5f2479a8764c57b181"
+    ],
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "e053f01d90fe33800cf4",
+    "sections": {
+      "e053f01d90fe33800cf4": {
+        "visualContainers": {
+          "06bb9cea359790a1b66b": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "0e5f2479a8764c57b181": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b611b93dec03c1c94c29",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_plant"
+                        }
+                      },
+                      "Property": "plt_code"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "39ec5410b9a2772f1868",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_product"
+                        }
+                      },
+                      "Property": "mat_desc"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1661f82ce32bf33c18ce",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "product_cat_mapping"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6e4c8985a15ef587dabe",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "production_order_type"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8b5ef66ea8a058ed1487",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "movement_type"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6dfd1c6ab9d3e7b710da",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_movement"
+                        }
+                      },
+                      "Property": "mvt_typ"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4dbd2a6ce9e8f1225475",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "f",
+                        "Entity": "fact_movement",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "f"
+                                    }
+                                  },
+                                  "Property": "order_typ"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "null"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_movement"
+                        }
+                      },
+                      "Property": "order_typ"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_product"
+                        }
+                      },
+                      "Property": "mat_desc"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "311c65571aec205eacbd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e09f8d95ed2015ecb8f1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_plant"
+                        }
+                      },
+                      "Property": "plt_name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "d",
+                                "Entity": "dim_plant",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "d"
+                                            }
+                                          },
+                                          "Property": "plt_name"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'Chorzele'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_plant"
+                        }
+                      },
+                      "Property": "plt_name"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "4d00abee01a5812ca426": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "4fa55b9654cd4b81d02c": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2327d80380dc2435b429",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_plant"
+                        }
+                      },
+                      "Property": "Qualite - plt_code"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_plant"
+                        }
+                      },
+                      "Property": "Qualite - plt_code"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "6fb78543207a75b48215": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "7cff4631eca397028229": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "a12d7f0c4e908abf6311": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a511b31326670ed79653",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - mvt_typ"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - mvt_typ"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b98eecaf670b4b2289ef": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0c61987a56910e113a17",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_product"
+                        }
+                      },
+                      "Property": "Qualite - mat_desc"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_product"
+                        }
+                      },
+                      "Property": "Qualite - mat_desc"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c3a9d60d7e8f48078a46": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6e2a18e1f14631d57ee9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - production_order_type"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - production_order_type"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "de31c073b4274f64be25": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "fceaa6dfa69eb5f46b20",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - movement_type"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - movement_type"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e329af1bd0334c658dda": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "8fc48ee90e5bbf0d203b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - product_cat_mapping"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - product_cat_mapping"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "f64ac301fd745ba8443f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "65c80319c49fe0c14381",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - order_typ"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_movement"
+                        }
+                      },
+                      "Property": "Qualite - order_typ"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e7b3ada8d96d783d97a2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "02b1375308e755bdbc92": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "fd08cd4b3f7abbcb7ece": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "20dd40e097834441acbe": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "584c6f226822716acea2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "6b51c771bc4383e6e005": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

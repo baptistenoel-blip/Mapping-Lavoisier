@@ -4,10 +4,10 @@
   "position": {
     "x": 38.888888888888886,
     "y": 218.88888888888889,
-    "z": 4,
+    "z": 4000,
     "height": 86.666666666666671,
     "width": 281.66666666666669,
-    "tabOrder": 4
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -363,23 +363,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e09f8d95ed2015ecb8f1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_plant"
-              }
-            },
-            "Property": "plt_name"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

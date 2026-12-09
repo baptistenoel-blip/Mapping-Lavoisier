@@ -1,6 +1,10 @@
 table dim_plant
 	lineageTag: 2bc67b73-ea32-4898-b49a-5451a9d8b6ab
 
+	measure 'Qualite - plt_code' = COALESCE(COUNTROWS(FILTER('dim_plant', ISBLANK('dim_plant'[plt_code]) || LEN(TRIM('dim_plant'[plt_code])) = 0)), 0)
+		formatString: #,##0;-#,##0;"--"
+		lineageTag: 6cf5bdf9-14d0-4178-9e76-962dcd3ff9f3
+
 	column plant_id
 		dataType: int64
 		formatString: 0
@@ -65,10 +69,6 @@ table dim_plant
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Qualite - plt_code' = COALESCE(COUNTROWS(FILTER('dim_plant', ISBLANK('dim_plant'[plt_code]) || LEN(TRIM('dim_plant'[plt_code])) = 0)), 0)
-		formatString: #,##0;-#,##0;"--"
-		lineageTag: 6cf5bdf9-14d0-4178-9e76-962dcd3ff9f3
 
 	partition dim_plant = m
 		mode: import

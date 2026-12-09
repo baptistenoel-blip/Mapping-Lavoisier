@@ -1,6 +1,10 @@
 table dim_product
 	lineageTag: 8e66469f-06ac-4e0d-b612-dff052cda437
 
+	measure 'Qualite - mat_desc' = COALESCE(COUNTROWS(FILTER('dim_product', ISBLANK('dim_product'[mat_desc]) || LEN(TRIM('dim_product'[mat_desc])) = 0)), 0)
+		formatString: #,##0;-#,##0;"--"
+		lineageTag: 9eaec65e-efea-435a-a021-7e2de67e8e58
+
 	column product_id
 		dataType: int64
 		formatString: 0
@@ -65,10 +69,6 @@ table dim_product
 		sourceColumn: product_cat_mapping
 
 		annotation SummarizationSetBy = Automatic
-
-	measure 'Qualite - mat_desc' = COALESCE(COUNTROWS(FILTER('dim_product', ISBLANK('dim_product'[mat_desc]) || LEN(TRIM('dim_product'[mat_desc])) = 0)), 0)
-		formatString: #,##0;-#,##0;"--"
-		lineageTag: 9eaec65e-efea-435a-a021-7e2de67e8e58
 
 	partition dim_product = m
 		mode: import
